@@ -9,6 +9,8 @@
 
 - [DIC6.pdf — Related Work (M–N–O)](./DIC6.pdf)
 - [LaTeX source (main.tex)](./main.tex)
+- <img width="595" height="804" alt="image" src="https://github.com/user-attachments/assets/314b5044-78a3-479a-a41c-d5429684d6cc" />
+
 
 ## 2. ChatGPT Export
 
