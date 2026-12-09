@@ -1,0 +1,405 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,array,tabularx,longtable}
+\usepackage{caption,float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds,calc}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{xcolor}
+\definecolor{navy}{HTML}{183B56}
+\definecolor{teal}{HTML}{0E665E}
+\definecolor{amber}{HTML}{A05B12}
+\definecolor{softblue}{HTML}{EDF4F8}
+\definecolor{softteal}{HTML}{EDF7F3}
+\definecolor{softamber}{HTML}{FFF4E5}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\tabcolsep}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small DietSense -- Related Work}
+\rhead{\small P9 / P7}
+\cfoot{\thepage}
+\captionsetup{font=small,labelfont=bf}
+\renewcommand{\thesection}{\Roman{section}}
+\renewcommand{\thetable}{\Roman{table}}
+\newcommand{\method}[1]{\subsubsection*{#1}}
+\tikzset{dsstep/.style={draw=navy,fill=softblue,rounded corners=3pt,align=center,text width=10.7cm,minimum height=11mm,font=\small,inner sep=5pt},arrow/.style={-{Latex[length=2.5mm]},thick,draw=navy},agent/.style={draw=teal,fill=softteal,rounded corners=3pt,align=center,text width=6.1cm,minimum height=10mm,font=\small,inner sep=5pt},focus/.style={agent,draw=amber,fill=softamber},tool/.style={agent,text width=4.1cm,minimum height=15mm}}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{navy} DietSense: Related Work\par}
+\vspace{5pt}
+{\large Uncertainty-Aware Agentic Reasoning for Taiwanese Dietary Assessment Using Large Language Models\par}
+\vspace{8pt}
+\small Primary Success Path: P9 -- Reasoning \& Agentic AI\\
+Supporting Success Path: P7 -- Foundation Models \& LLMs\\
+Research stage: research architecture and scope definition\\
+Literature cutoff used in the preceding review: December 9, 2026
+\end{center}
+\vspace{4pt}
+% Remove the following counter line if inserting into an existing numbered paper.
+\setcounter{section}{1}
+\section{Related Work}
+This section follows the A--Z SOP organization: M (Methods), N (New Proposed), and O (Organize). Existing solutions are classified from traditional, relatively simple approaches to more complex agentic architectures, followed by the proposed research direction and a comparative SWOT analysis. DietSense is a research proposal; no experimental results are claimed.
+
+\subsection*{M. Methods}
+\method{M.1 Classification of Existing Methods}
+Five categories of existing dietary assessment methods are identified according to the increasing complexity of their technical architectures. The progression is conceptual rather than a strict publication timeline, since several approaches have developed in parallel.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm]
+\node[dsstep] (m1) {\textbf{M1. Traditional Dietary Assessment}\\Manual logging $\cdot$ Food composition databases};
+\node[dsstep,below=of m1] (m2) {\textbf{M2. Computer Vision-Based Estimation}\\CNN $\cdot$ Food recognition $\cdot$ Portion estimation};
+\node[dsstep,below=of m2] (m3) {\textbf{M3. Foundation Model-Based Estimation}\\LLM $\cdot$ MLLM $\cdot$ Prompting};
+\node[dsstep,below=of m3] (m4) {\textbf{M4. Knowledge-Grounded AI}\\RAG $\cdot$ Nutritional databases $\cdot$ Tool use};
+\node[dsstep,below=of m4] (m5) {\textbf{M5. Reasoning \& Agentic AI}\\Planning $\cdot$ Clarification $\cdot$ Verification};
+\node[dsstep,draw=teal,fill=softteal,below=of m5] (ds) {\textbf{Proposed DietSense: Uncertainty-Aware Domain AI Agent}\\Localized nutrition RAG $\cdot$ Adaptive clarification $\cdot$ Evidence verification $\cdot$ Safety constraints};
+\foreach \a/\b in {m1/m2,m2/m3,m3/m4,m4/m5,m5/ds}{\draw[arrow] (\a) -- (\b);}
+\end{tikzpicture}
+\caption{Evolution of dietary assessment approaches from manual recording to domain-specific AI agents.}
+\label{fig:evolution}
+\end{figure}
+
+\clearpage
+\method{M.2 Article Summary Table}
+\begingroup
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\defaultaddspace}{2pt}
+\begin{longtable}{@{}L{2.1cm}L{3.7cm}L{3.1cm}L{3.35cm}L{3.15cm}@{}}
+\caption{Summary of representative literature on dietary assessment and agentic AI.}\label{tab:articles}\\
+\toprule
+\textbf{Ref./Year and Category} & \textbf{Article / Research and AI Technique} & \textbf{Domain Knowledge / Dataset} & \textbf{Key Findings} & \textbf{Limitations}\\\midrule
+\endfirsthead
+\multicolumn{5}{@{}l}{\small\itshape Table \thetable\ continued}\\
+\toprule
+\textbf{Ref./Year and Category} & \textbf{Article / Research and AI Technique} & \textbf{Domain Knowledge / Dataset} & \textbf{Key Findings} & \textbf{Limitations}\\\midrule
+\endhead
+\midrule\multicolumn{5}{r}{\footnotesize Continued on next page}\\\endfoot
+\bottomrule\endlastfoot
+\cite{portion2020} 2020\newline M1 -- Traditional & Portion Size Estimation: Systematic Review\newline \textit{Technique:} Traditional quantification tools & Food guides, photographs, household utensils & Identifies different approaches to portion estimation. & Accuracy varies across tools and food types.\\
+\addlinespace
+\cite{nutrition5k} 2021\newline M2 -- Computer Vision & Nutrition5k\newline \textit{Technique:} Computer vision, depth estimation & Approximately 5,000 dishes, ingredient weights & Demonstrates automated estimation of meal nutrition. & Requires validation for local cuisines and different acquisition conditions.\\
+\addlinespace
+\cite{misestimate} 2022\newline M1 -- Traditional & Contributors to Misestimation of Food and Beverage Intake\newline \textit{Technique:} Systematic review & Adult dietary assessment studies & Identifies omission, misclassification and portion errors. & Self-reported dietary information remains uncertain.\\
+\addlinespace
+\cite{nutribench} 2025\newline M3/M4 -- LLM and RAG & NutriBench\newline \textit{Technique:} LLM, chain-of-thought, RAG & 11,857 meal descriptions & Provides a benchmark for text-based nutrition estimation, particularly carbohydrates. & Does not establish effectiveness for Taiwanese conversational assessment.\\
+\addlinespace
+\cite{textllm} 2026\newline M3 -- Foundation Models & Evaluation of Energy and Nutrient Estimates from LLMs Using Text-Based Queries\newline \textit{Technique:} Text-based LLM estimation & Food composition database & Demonstrates potential for energy and nutrient estimation from text. & Agreement varies across nutrients and food groups.\\
+\addlinespace
+\cite{rag} 2020\newline M4 -- Knowledge-Grounded AI & Retrieval-Augmented Generation\newline \textit{Technique:} Dense retrieval, generation & Knowledge-intensive NLP benchmarks & External retrieval supports knowledge-grounded responses. & Retrieval accuracy determines evidence quality.\\
+\addlinespace
+\cite{toolformer} 2023\newline M4/M5 -- Tool Use & Toolformer\newline \textit{Technique:} API calling, tool learning & Language modeling tasks & Demonstrates language-model integration with external tools. & Domain-specific argument validation is required.\\
+\addlinespace
+\cite{selfrag} 2024\newline M4 -- Knowledge-Grounded AI & Self-RAG\newline \textit{Technique:} Adaptive retrieval, self-reflection & Knowledge-intensive NLP tasks & Introduces selective retrieval and output criticism. & Model-based criticism does not guarantee numerical correctness.\\
+\addlinespace
+\cite{dietai24} 2025\newline M4 -- Knowledge-Grounded AI & DietAI24\newline \textit{Technique:} MLLM, RAG & ASA24, Nutrition5k, nutrition databases & Grounds image-based nutrition estimation in external evidence. & Hidden ingredients and portion uncertainty remain challenging.\\
+\addlinespace
+\cite{foodyllm} 2026\newline M3 -- Domain Foundation Models & FoodyLLM\newline \textit{Technique:} Domain-specialized LLM & Food descriptions, ingredients, semantic ontologies & Supports nutritional inference and food-concept mapping. & Requires validation for localized meal descriptions.\\
+\addlinespace
+\cite{react} 2023\newline M5 -- Agentic AI & ReAct\newline \textit{Technique:} Reasoning--action--observation & QA and interactive environments & Integrates reasoning with external actions. & Requires domain-specific verification and safety constraints.\\
+\addlinespace
+\cite{clarify} 2025\newline M5 -- Agentic AI & Clarify When Necessary\newline \textit{Technique:} IntentSim, uncertainty estimation & QA, translation and NLI tasks & Supports selective clarification under ambiguity. & Nutritional estimation uncertainty requires additional domain modeling.\\
+\addlinespace
+\cite{openknead} 2026\newline M5 -- Agentic AI & Open-KNEAD\newline \textit{Technique:} Agentic decomposition, selective retrieval & FNDDS, multiple cuisine datasets & Supports portion estimation and item-level traceability. & Image-based preprint; Taiwanese text interaction requires further study.\\
+\addlinespace
+\cite{plato} 2026\newline M5 -- Conversational AI & Plato\newline \textit{Technique:} Multimodal dialogue, follow-up questions & Real-world dietary logging evaluation & Reports improved food recognition and energy estimation after follow-up questions. & Recent preprint; uncertainty-driven question selection requires further investigation.\\
+\addlinespace
+\textbf{Proposed}\newline \textbf{M5 -- DietSense} & Uncertainty-Aware Agentic Reasoning\newline \textit{Technique:} LLM, localized RAG, adaptive clarification, verification & Planned Taiwanese dietary dataset & Expected to improve traceability, estimation reliability and interaction efficiency. & Proposal stage; experimental validation required.\\
+\end{longtable}
+\renewcommand{\arraystretch}{1.24}
+\setlength{\defaultaddspace}{0.5em}
+\endgroup
+
+\method{M.3 Discussion of Existing Methods}
+\textbf{Method 1 -- Traditional Dietary Assessment.}
+Traditional dietary assessment methods represent the earliest and most straightforward solutions for monitoring food consumption. These approaches include food diaries, dietary recalls, food frequency questionnaires, weighed food records, and manual calorie-tracking applications. Their fundamental principle is to collect information about consumed foods and quantities before mapping these records to standardized food composition databases.
+
+The primary strength of traditional methods is their transparency. When ingredients and consumed quantities are accurately measured, nutritional values can be calculated using explicit mathematical relationships. Researchers can examine the original measurements, identify corresponding food records, and reproduce the resulting estimates.
+
+However, traditional dietary assessment requires substantial user participation. Users must remember consumed foods, identify ingredients, estimate serving sizes, and manually select appropriate database entries. Research on dietary reporting has identified food omission, misclassification, and portion misestimation as important sources of measurement error \cite{portion2020,misestimate}.
+
+These limitations become particularly significant in Taiwanese dietary environments, where mixed dishes, night-market foods, variable serving sizes, and hidden cooking ingredients complicate manual recording. For example, a bowl of beef noodles may contain different quantities of noodles, meat, soup, oil, and additional ingredients depending on the restaurant.
+
+Therefore, traditional approaches provide an important reference for nutritional reliability but offer limited automation and interaction intelligence. DietSense should preserve their transparent calculation principles while reducing the burden associated with manual food identification and quantity entry.
+
+\textbf{Method 2 -- Computer Vision-Based Dietary Assessment.}
+The development of deep learning, particularly convolutional neural networks and computer vision, introduced automatic food recognition as an alternative to manual dietary recording. Users can capture meal images, allowing computer vision models to identify food categories and estimate nutritional content.
+
+Nutrition5k, introduced by Thames et al. in 2021, provides an important foundation for image-based nutritional understanding. Its detailed annotations associate meal observations with ingredient quantities and nutritional information, supporting the development and evaluation of automated dietary estimation systems \cite{nutrition5k}.
+
+Compared with traditional methods, computer vision reduces the requirement for manual food descriptions. Nevertheless, recognizing a food item is fundamentally different from determining its actual nutritional content. An image may reveal the appearance of a meal but provide insufficient information about hidden ingredients, cooking oil, preparation methods, and consumed quantities.
+
+Moreover, visually similar dishes may have substantially different nutritional compositions. The amount of soup remaining after consumption, for instance, cannot necessarily be determined from a photograph captured before eating.
+
+These limitations suggest that dietary assessment requires information beyond visual recognition. Although multimodal perception represents a valuable future direction, DietSense initially focuses on conversational text because users can directly describe additions, leftovers, cooking preferences, and other information that may not be observable from images.
+
+\textbf{Method 3 -- Foundation Model-Based Dietary Assessment.}
+The emergence of foundation models and large language models has introduced more flexible approaches to dietary assessment. Unlike traditional classification models, LLMs can process informal descriptions, interpret contextual information, and extract food-related entities without requiring users to follow rigid input formats.
+
+This development corresponds to P7, Foundation Models and LLMs, which provides the technological foundation of DietSense.
+
+NutriBench investigates nutritional estimation from natural language meal descriptions and evaluates multiple language models using direct prompting, reasoning, and retrieval-based strategies \cite{nutribench}. More recent studies in 2026 have examined the agreement between text-based LLM estimates and established food composition databases \cite{textllm}. FoodyLLM further demonstrates the potential of specialized language models for food-related information processing and nutritional inference \cite{foodyllm}.
+
+The primary advantage of these methods is their flexibility. Users can describe meals using ordinary language rather than selecting predefined food categories. Nevertheless, language-model knowledge does not guarantee nutritional correctness. A model may generate plausible but unsupported quantities, confuse similar dishes, or produce inconsistent results when a description is incomplete.
+
+Consequently, directly applying an LLM to nutritional estimation may reduce interaction burden without adequately addressing numerical reliability. DietSense should use foundation models primarily for language understanding, entity extraction, contextual interpretation, and structured task planning rather than treating generated nutritional values as authoritative evidence.
+
+\textbf{Method 4 -- Knowledge-Grounded and Tool-Augmented AI.}
+Retrieval-Augmented Generation introduces an important transition from relying exclusively on model parameters toward incorporating externally maintained knowledge. Lewis et al. proposed RAG to support knowledge-intensive language tasks through the integration of retrieval and generation \cite{rag}.
+
+Toolformer subsequently demonstrated that language models can incorporate external computational and information services \cite{toolformer}. Self-RAG extended retrieval-based approaches through selective retrieval and model-based criticism \cite{selfrag}. These developments motivate architectures that separate linguistic reasoning from evidence acquisition and specialized computation.
+
+In dietary assessment, DietAI24 combines multimodal foundation models with nutritional database retrieval, demonstrating the potential of knowledge-grounded nutritional estimation \cite{dietai24}.
+
+However, retrieving information does not automatically ensure correctness. Food descriptions must be matched to nutritionally appropriate records. Raw and cooked ingredients, edible and non-edible quantities, and different measurement units must be distinguished. An incorrect database match can propagate errors throughout the estimation process.
+
+DietSense therefore proposes combining localized nutritional retrieval with deterministic analytical tools. The LLM interprets meal descriptions and prepares structured requests, while external tools retrieve nutritional records and calculate energy and macronutrient values.
+
+For ingredient $i$, its energy contribution is calculated from its consumed edible weight $w_i$ (in grams) and energy density $e_i$ (in kcal per 100 grams):
+\begin{equation}
+E_i=\frac{w_i e_i}{100}.
+\label{eq:ingredient}
+\end{equation}
+The total estimated meal energy is then:
+\begin{equation}
+E_{\mathrm{meal}}=\sum_{i=1}^{N}E_i.
+\label{eq:meal}
+\end{equation}
+This separation improves reproducibility and source traceability. However, the reliability of the calculation still depends on the quality of retrieved records and estimated quantities. Therefore, knowledge-grounded AI must be extended with mechanisms that recognize insufficient evidence and determine appropriate subsequent actions.
+
+\textbf{Method 5 -- Reasoning and Agentic AI.}
+Reasoning and Agentic AI represents a further development in which language models coordinate actions according to task requirements, available evidence, and environmental feedback.
+
+ReAct integrates reasoning with task-specific actions, allowing models to acquire information and update subsequent decisions \cite{react}. Zhang and Choi investigate when language assistants should request clarification rather than immediately respond to ambiguous requests \cite{clarify}.
+
+Recent dietary research has also adopted related approaches. Open-KNEAD employs agentic food decomposition and selective nutritional retrieval to support traceable estimation. Plato investigates conversational meal logging and reports benefits from follow-up questions \cite{openknead,plato}.
+
+These developments indicate that neither agent-based nutritional estimation nor conversational clarification alone is sufficient to establish research novelty.
+
+The remaining opportunity for DietSense concerns how domain-specific uncertainty influences action selection. An effective dietary agent should determine whether missing information is sufficiently important to justify another question, whether available evidence supports an estimate, and whether the requested output satisfies applicable safety constraints.
+
+Therefore, DietSense belongs primarily to P9, Reasoning and Agentic AI. Its central research problem concerns the coordination of reasoning, nutritional evidence, interaction, and controlled decisions rather than the development of a new foundation model.
+
+\subsection*{N. New Proposed}
+\method{N.1 New Research Trends}
+The literature suggests a progression toward conversational interaction, evidence-grounded estimation, selective clarification, and controlled decisions. Table~\ref{tab:trends} connects these trends to the proposed DietSense architecture.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Research trends and the proposed DietSense direction.}\label{tab:trends}
+\begin{tabularx}{\linewidth}{@{}YYY@{}}
+\toprule\textbf{Traditional Approach}&\textbf{New Research Trend}&\textbf{DietSense Proposed Direction}\\\midrule
+Manual food logging & Conversational AI & Natural language dietary recording\\
+Direct food recognition & Agentic food decomposition & Structured Taiwanese meal decomposition\\
+Model-generated nutritional values & Knowledge-grounded reasoning & Localized nutritional RAG\\
+Fixed questionnaires & Adaptive clarification & Uncertainty-aware question selection\\
+Single-point estimation & Uncertainty-aware estimation & Evidence-supported estimation range\\
+Unrestricted AI recommendations & Trustworthy agentic AI & Verification and safety guardrails\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\clearpage
+\method{N.2 Proposed Research Architecture}
+Figure~\ref{fig:architecture} distinguishes the foundation model capabilities (P7) from the agentic orchestration and decision-making mechanisms (P9). The proposed central research focus is uncertainty assessment and adaptive clarification.
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[node distance=6mm and 7mm]
+\node[agent,draw=navy,fill=softblue] (input) {\textbf{User Input}\\Taiwanese dietary description};
+\node[agent,draw=navy,fill=softblue,below=of input] (llm) {\textbf{P7 -- Foundation Models \& LLMs}\\Intent recognition, entity extraction\\Structured meal representation};
+\node[agent,below=9mm of llm] (planner) {\textbf{Agent Planner}\\Task decomposition};
+\node[tool,below left=6mm and -2.2cm of planner] (rag) {\textbf{Localized RAG}\\Taiwanese data and USDA};
+\node[tool,below right=6mm and -2.2cm of planner] (analytics) {\textbf{Analytics Engine}\\Deterministic calculation};
+\node[focus,below=8mm of $(rag.south)!0.5!(analytics.south)$] (uncertainty) {\textbf{Uncertainty Assessment}\\Core research focus};
+\node[focus,below=of uncertainty] (clarification) {\textbf{Adaptive Clarification}\\Question selection and interaction cost};
+\node[agent,below=of clarification] (verify) {\textbf{Evidence and Safety Verification}\\Controlled decision-making};
+\node[agent,draw=navy,fill=softblue,below=10mm of verify] (output) {\textbf{Reliable Dietary Assessment}\\Estimate, range, source, assumptions};
+\begin{scope}[on background layer]
+\node[draw=teal,rounded corners=5pt,fill=softteal!35,fit=(planner)(rag)(analytics)(uncertainty)(clarification)(verify),inner xsep=12mm,inner ysep=6mm] (group) {};
+\end{scope}
+\node[anchor=north west,font=\scriptsize\bfseries,text=teal] at ([xshift=2mm,yshift=-1mm]group.north west) {P9 -- Reasoning \& Agentic AI};
+\draw[arrow] (input)--(llm);\draw[arrow] (llm)--(planner);
+\draw[arrow] (planner.south)--++(0,-2mm)-|(rag.north);
+\draw[arrow] (planner.south)--++(0,-2mm)-|(analytics.north);
+\draw[arrow] (rag.south)--++(0,-3mm)-|(uncertainty.north);
+\draw[arrow] (analytics.south)--++(0,-3mm)-|(uncertainty.north);
+\draw[arrow] (uncertainty)--(clarification);\draw[arrow] (clarification)--(verify);\draw[arrow] (verify)--(output);
+\draw[arrow,dashed,draw=amber] (clarification.east)-- node[above,font=\scriptsize]{Replan} ++(3.15cm,0)|-(planner.east);
+\end{tikzpicture}
+\caption{Proposed DietSense research architecture. Amber modules highlight the candidate research contribution; the architecture has not yet been validated experimentally.}
+\label{fig:architecture}
+\end{figure}
+
+\method{N.3 Research Gap and Novelty Discussion}
+\textbf{N.3.1 Domain-Specific Agentic Reasoning.}
+The literature demonstrates a technological transition from manual dietary assessment to foundation models, knowledge-grounded estimation, and interactive AI systems. However, general-purpose agentic frameworks do not necessarily incorporate the nutritional relationships required to determine whether dietary information is sufficient.
+
+DietSense proposes a domain-specific architecture in which agent actions are guided by nutritional evidence and task requirements. Its language model is responsible for interpreting meal descriptions and identifying relevant operations, while specialized tools handle database retrieval, numerical calculations, and output validation.
+
+For Taiwanese mixed dishes, the agent should decompose a meal into meaningful nutritional components rather than treating the entire meal name as a single standardized food. It should also distinguish the quantity served from the quantity actually consumed.
+
+Although agentic decomposition has already been explored in Open-KNEAD \cite{openknead}, DietSense proposes investigating its application to Taiwanese conversational descriptions, where users can provide information about additions, modifications, and leftovers. This distinction defines a specific research setting rather than establishing an entirely new category of AI agents.
+
+\textbf{N.3.2 Uncertainty-Aware Adaptive Clarification.}
+The principal proposed novelty concerns the relationship between nutritional uncertainty and conversational decision-making.
+
+Existing clarification methods investigate when ambiguous language should trigger additional interaction \cite{clarify}. Recent conversational nutrition systems also demonstrate the potential benefits of follow-up questions \cite{plato}. However, DietSense aims to formulate clarification as a nutritional estimation problem rather than simply a language-understanding problem.
+
+Consider a user who reports eating a bowl of beef noodles with an additional egg. Several quantities may remain unknown, including noodle weight, meat quantity, soup consumption, and added oil. Asking about every missing component would increase interaction burden.
+
+Instead, the agent should prioritize information according to its expected influence on the estimated nutritional result.
+
+A preliminary formulation can be expressed as:
+\begin{equation}
+q^*=\arg\max_{q\in Q}\left[\Delta U(q)-\lambda C(q)\right],
+\label{eq:clarify}
+\end{equation}
+where the notation is defined in Table~\ref{tab:notation}.
+\begin{table}[!htbp]
+\centering\small
+\caption{Notation for the candidate clarification policy.}\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}L{2.1cm}Y@{}}\toprule
+\textbf{Symbol}&\textbf{Definition}\\\midrule
+$Q$ & Candidate clarification questions\\
+$q^*$ & Selected clarification question\\
+$\Delta U(q)$ & Expected reduction in nutritional estimation uncertainty\\
+$C(q)$ & Estimated interaction cost\\
+$\lambda$ & Accuracy--usability trade-off parameter\\\bottomrule
+\end{tabularx}
+\end{table}
+
+The proposed agent would evaluate whether the expected benefit of a question exceeds its interaction cost. If clarification is unlikely to improve the estimate sufficiently, the system may return an evidence-supported range or explicitly state that reliable estimation is unavailable.
+
+This approach creates a measurable research question: whether uncertainty-driven clarification can achieve a better balance between estimation accuracy and interaction effort than fixed questioning or direct LLM estimation.
+
+The formulation remains a candidate research method. Its uncertainty representation, question-selection strategy, and cost function must be defined and evaluated before novelty or effectiveness can be established.
+
+\textbf{N.3.3 Localized Knowledge-Grounded Reasoning.}
+Another important research direction concerns the representation of Taiwanese food knowledge.
+
+International nutritional databases provide standardized information but may not adequately represent regional meal compositions, local terminology, restaurant preparation methods, or customary serving quantities. DietSense therefore proposes integrating official Taiwanese food composition records, localized recipes, and supplementary international nutritional resources.
+
+However, the contribution should not be defined merely as constructing a larger database. The research should investigate whether localized knowledge improves the matching of food entities, nutritional compatibility, estimation coverage, and source traceability.
+
+For each retrieved record, the proposed architecture should preserve its identifier, database version, measurement basis, and relevant assumptions. This makes nutritional estimation more reproducible and allows errors to be traced to specific stages of the reasoning process.
+
+Comparative evaluation should distinguish improvements attributable to localized retrieval from those attributable to clarification. Otherwise, it would be difficult to determine which component contributes to any observed improvement.
+
+\textbf{N.3.4 Evidence Verification and Safety-Constrained Decisions.}
+The development of increasingly autonomous agents creates additional reliability and safety requirements. An agent may correctly identify the user's intention while retrieving unsuitable nutritional records or producing unsupported recommendations.
+
+DietSense proposes incorporating evidence verification before final output generation. Verification should assess food-record compatibility, quantity validity, measurement units, nutritional consistency, and the availability of supporting evidence.
+
+Safety constraints should further distinguish ordinary dietary information from requests requiring professional nutritional assessment. The agent should avoid unsupported clinical recommendations and respond conservatively when individual risk factors or potentially harmful dietary requests are identified.
+
+These mechanisms should operate as explicit system constraints rather than relying solely on a language model's self-assessment.
+
+The proposed contribution is therefore a controlled dietary reasoning architecture that combines flexible language interpretation with reproducible computation, evidence verification, and bounded decision-making.
+
+\clearpage
+\subsection*{O. Organize}
+\method{O.1 SWOT Analysis (4 $\times$ 5 Matrix)}
+The following matrix organizes the comparative judgement of five methodological categories. Strengths and weaknesses describe method-level capabilities and limitations; opportunities and threats describe external developments and deployment risks. The entries represent qualitative synthesis of the reviewed literature, not a shared quantitative benchmark.
+
+\begin{table}[H]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{SWOT analysis of five categories of dietary assessment methods.}\label{tab:swot}
+\begin{tabularx}{\linewidth}{@{}L{1.8cm}YYYYY@{}}\toprule
+\textbf{SWOT}&\textbf{M1 Traditional Assessment}&\textbf{M2 Computer Vision}&\textbf{M3 Foundation Models}&\textbf{M4 Knowledge-Grounded AI}&\textbf{M5 Reasoning \& Agentic AI}\\\midrule
+\textbf{S -- Strengths}&Transparent calculations; standardized nutrition references; reproducibility with measured inputs.&Automated recognition; reduced manual input; visual feature extraction.&Flexible language understanding; contextual interpretation; low input burden.&External evidence; traceable retrieval; reproducible tool-based calculations.&Adaptive interaction; task planning; dynamic tool selection; controlled decisions.\\\addlinespace
+\textbf{W -- Weaknesses}&Manual workload; recall bias; portion-entry errors.&Hidden ingredients; ambiguous portions; limited consumption information.&Hallucination; unsupported estimates; inconsistent quantities.&Retrieval mismatch; database coverage limitations; additional system complexity.&Multi-step error propagation; interaction latency; difficult system evaluation.\\\addlinespace
+\textbf{O -- Opportunities}&Digital food databases; standardized measurement; improved mobile interfaces.&Multimodal foundation models; depth estimation; localized visual datasets.&Domain-specialized LLMs; structured outputs; multilingual understanding.&Hybrid retrieval; localized databases; evidence verification.&Uncertainty-aware clarification; personalized interaction; trustworthy domain agents.\\\addlinespace
+\textbf{T -- Threats}&User abandonment; incomplete dietary reporting; inconsistent self-monitoring.&Cultural dataset bias; environmental variation; privacy concerns.&Model updates; opaque training data; unsafe recommendations.&Outdated food records; inconsistent units; external API dependency.&Incorrect autonomous actions; accumulated errors; overreliance; safety and privacy risks.\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\method{O.2 Comparative Judgement}
+The SWOT analysis indicates that the five methodological categories provide complementary capabilities rather than representing universally superior or inferior solutions.
+
+Traditional dietary assessment offers transparent calculation principles and established measurement procedures. However, its operational burden motivates the development of automated approaches. Computer vision reduces manual input but cannot consistently recover information about hidden ingredients or actual consumption quantities.
+
+Foundation models provide flexible language understanding but introduce concerns regarding unsupported numerical outputs. Knowledge-grounded AI addresses some of these limitations through external retrieval and deterministic computation. Nevertheless, retrieval-based systems may still produce unreliable results when food matches are unsuitable or essential quantity information is unavailable.
+
+Reasoning and Agentic AI introduces the capability to coordinate information retrieval, clarification, calculation, and verification according to the current task state. This makes it particularly suitable for dietary assessment involving incomplete and ambiguous descriptions.
+
+However, increased architectural complexity introduces additional risks. Errors may propagate between planning, retrieval, and numerical computation. Repeated tool calls and unnecessary clarification may also increase latency and interaction burden.
+
+Consequently, the proposed DietSense architecture should not pursue maximum autonomy. Instead, it should investigate bounded agentic reasoning, in which the system selects necessary actions while preserving explicit nutritional and safety constraints.
+
+The principal advantage of this approach is its potential to integrate the transparency of traditional assessment, the flexibility of foundation models, the factual grounding of retrieval-based systems, and the adaptive interaction of AI agents.
+
+\method{O.3 Research Gap--Solution Mapping}
+\begin{table}[!htbp]
+\centering\small
+\caption{Research gaps, proposed solutions, and candidate evaluation metrics.}\label{tab:gap}
+\begin{tabularx}{\linewidth}{@{}L{2.75cm}YYY@{}}\toprule
+\textbf{Research Gap}&\textbf{Existing Limitation}&\textbf{DietSense Proposed Solution}&\textbf{Evaluation Metric}\\\midrule
+G1 -- Language ambiguity & Incomplete or informal dietary descriptions & LLM-based structured meal parsing & Entity extraction F1\\
+G2 -- Nutritional grounding & Unsupported values and unsuitable food matches & Localized nutrition RAG & Retrieval accuracy, coverage\\
+G3 -- Portion uncertainty & Unknown serving and consumed quantities & Uncertainty quantification & MAE, range coverage\\
+G4 -- Interaction burden & Excessive or unnecessary questions & Adaptive clarification policy & Number of questions, completion time\\
+G5 -- Numerical reliability & Inconsistent generated values & Deterministic tools and verification & Calculation error, traceability\\
+G6 -- Safety & Inappropriate dietary recommendations & Safety-constrained decisions & Safety test pass rate\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\method{O.4 Research Positioning and Scope}
+Based on the literature comparison and SWOT analysis, DietSense is positioned within P9, Reasoning and Agentic AI, supported by P7, Foundation Models and LLMs.
+
+The primary research scope should focus on text-based Taiwanese dietary assessment, localized nutritional retrieval, uncertainty-aware clarification, and evidence-supported decision-making. Multimodal recognition, model fine-tuning, reinforcement learning, and multi-agent collaboration should remain outside the initial scope.
+
+The central research hypothesis is that domain-specific uncertainty assessment can guide clarification decisions more effectively than fixed interaction strategies while maintaining nutritional traceability.
+
+This hypothesis should be evaluated through controlled comparisons involving direct LLM estimation, retrieval-grounded estimation without clarification, fixed-question clarification, and the proposed adaptive method. Such comparisons would help identify whether the additional reasoning architecture produces measurable improvements.
+
+The proposed research contribution should therefore be defined by its uncertainty-aware interaction policy and localized evaluation methodology, rather than by the number of AI technologies incorporated into the system.
+
+\begin{table}[!htbp]
+\centering\small
+\caption{Proposed research scope and boundaries.}\label{tab:scope}
+\begin{tabularx}{\linewidth}{@{}YY@{}}\toprule
+\textbf{In Scope}&\textbf{Out of Scope for the Initial Study}\\\midrule
+LLM-based task planning & New neural network architecture and LLM pre-training\\
+Domain-specific RAG & LLM fine-tuning\\
+Tool-augmented reasoning & Agentic reinforcement learning\\
+Uncertainty quantification and adaptive clarification & Multi-agent collaboration\\
+Evidence verification and safety guardrails & Image-based food recognition\\
+Taiwanese text-based dietary assessment & Clinical nutrition prescriptions and long-term clinical outcomes\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Research contribution summary.} The candidate primary contribution is uncertainty-aware adaptive clarification (C2), supported by localized knowledge-grounded reasoning (C1) and evidence- and safety-constrained decisions (C3). The novelty of C2 should be examined against recent clarification and nutrition-agent research before the study design is finalized.
+
+\paragraph{Review limitations.} This is a narrative literature review based on the preceding discussion rather than a systematic full-text review. Recent preprints and the bibliographic details retained from that discussion require independent verification before formal submission. The proposed architecture, equations, evaluation metrics, and research gaps are candidate designs and hypotheses, not validated results.
+
+\clearpage
+\begin{thebibliography}{14}
+\bibitem{portion2020} ``Portion size estimation in dietary assessment: a systematic review of existing tools, their strengths and limitations,'' 2020. \href{https://pubmed.ncbi.nlm.nih.gov/31999347/}{PubMed record}.
+\bibitem{nutrition5k} C. Thames et al., ``Nutrition5k: Towards Automatic Nutritional Understanding of Generic Food,'' in \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)}, 2021. \href{https://openaccess.thecvf.com/content/CVPR2021/html/Thames_Nutrition5k_Towards_Automatic_Nutritional_Understanding_of_Generic_Food_CVPR_2021_paper.html}{Paper}.
+\bibitem{misestimate} ``A systematic review examining contributors to misestimation of food and beverage intake,'' 2022. \href{https://pubmed.ncbi.nlm.nih.gov/36041186/}{PubMed record}.
+\bibitem{nutribench} ``NutriBench: A Dataset for Evaluating Large Language Models in Nutrition Estimation from Meal Descriptions,'' ICLR, 2025. \href{https://arxiv.org/abs/2407.12843}{arXiv:2407.12843}.
+\bibitem{textllm} ``Evaluation of Energy and Nutrient Estimates from Large Language Models Using Text-Based Queries,'' 2026. \href{https://pubmed.ncbi.nlm.nih.gov/42401322/}{PubMed record}.
+\bibitem{rag} P. Lewis et al., ``Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks,'' in \emph{Advances in Neural Information Processing Systems (NeurIPS)}, 2020. \href{https://arxiv.org/abs/2005.11401}{arXiv:2005.11401}.
+\bibitem{toolformer} T. Schick et al., ``Toolformer: Language Models Can Teach Themselves to Use Tools,'' in \emph{NeurIPS}, 2023. \href{https://arxiv.org/abs/2302.04761}{arXiv:2302.04761}.
+\bibitem{selfrag} A. Asai et al., ``Self-RAG: Learning to Retrieve, Generate, and Critique through Self-Reflection,'' in \emph{International Conference on Learning Representations (ICLR)}, 2024. \href{https://arxiv.org/abs/2310.11511}{arXiv:2310.11511}.
+\bibitem{dietai24} ``DietAI24 as a framework for comprehensive nutrition estimation using multimodal large language models,'' \emph{Communications Medicine}, 2025. \href{https://doi.org/10.1038/s43856-025-01159-0}{doi:10.1038/s43856-025-01159-0}.
+\bibitem{foodyllm} ``Large language models in food and nutrition science: Opportunities, challenges, and the case of FoodyLLM,'' 2026. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC12927182/}{PubMed Central record}.
+\bibitem{react} S. Yao et al., ``ReAct: Synergizing Reasoning and Acting in Language Models,'' in \emph{ICLR}, 2023. \href{https://arxiv.org/abs/2210.03629}{arXiv:2210.03629}.
+\bibitem{clarify} Z. Zhang and E. Choi, ``Clarify When Necessary: Resolving Ambiguity Through Interaction with LMs,'' in \emph{Findings of NAACL}, 2025. \href{https://aclanthology.org/2025.findings-naacl.306/}{ACL Anthology}.
+\bibitem{openknead} ``Open-KNEAD: Knowledge-grounded Nutrition Estimation via Agentic Decomposition,'' preprint, July 2026. \href{https://arxiv.org/abs/2607.12911}{arXiv:2607.12911}.
+\bibitem{plato} ``Plato: A Conversational Multimodal Chatbot for Real-World Meal Logging and Nutrition Analysis,'' preprint, December 2026. \href{https://arxiv.org/abs/2612.05792}{arXiv:2612.05792}.
+\end{thebibliography}
+\end{document}
