@@ -2,8 +2,8 @@
 
 **Uncertainty-Aware Agentic Reasoning for Taiwanese Dietary Assessment Using Large Language Models**
 
-- Primary Success Path: P9 — Reasoning & Agentic AI
-- Supporting Success Path: P7 — Foundation Models & LLMs
+- Primary Success Path: Reasoning & Agentic AI
+- Supporting Success Path: Foundation Models & LLMs
 
 ## 1. Overleaf
 
